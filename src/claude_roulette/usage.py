@@ -60,7 +60,7 @@ def probe(name: str, cfg: dict) -> Usage:
             data = json.load(resp)
     except urllib.error.HTTPError as e:
         return Usage(name, error=f"usage HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+    except (OSError, json.JSONDecodeError) as e:  # URLError, timeouts, and resets mid-read
         return Usage(name, error=f"usage: {e}")
     return usage_from_payload(name, data)
 
